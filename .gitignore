@@ -1,0 +1,39 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.build/
+dist/
+build/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.tox/
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Logs
+logs/
+*.log
+
+# Archivos de entorno / credenciales
+.env
+.env.*
+*.env
+
+# Docker artefacts
+*.pid
+docker-compose.override.yml
+.dockerignore
+
+# IDE / sistema
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

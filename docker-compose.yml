@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  api_doran:
+    build: .
+    container_name: api_doran
+
+    # ───────── Variables ─────────
+    env_file: .env
+    environment:
+      - APP_PORT=${APP_PORT:-8082}
+      # Puedes sobreescribir defaults en .env (MQTT_HOST, MONGO_URI, etc.)
+      # Ejemplo de defaults seguros si no usas .env:
+      # - MQTT_KEEPALIVE=${MQTT_KEEPALIVE:-30}
+      # - GUARDIAN_PING_S=${GUARDIAN_PING_S:-15}
+      # - LOG_LEVEL=${LOG_LEVEL:-INFO}
+
+    # ───────── Puertos ───────────
+    ports:
+      - "${HOST_PORT:-8082}:${APP_PORT}"
+
+    # ───────── Persistencia ──────
+    volumes:
+      - ./logs:/app/logs
+
+    # ───────── Red a usar ────────
+    networks:
+      - omarsa-docker
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:${APP_PORT}/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+networks:
+  omarsa-docker:
+    external: true

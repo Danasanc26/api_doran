@@ -1,0 +1,28 @@
+
+# --- Web API ---
+fastapi==0.116.1
+starlette==0.47.1          # dependencia de fastapi
+
+# --- Validación / modelos ---
+pydantic==2.11.7
+
+# --- Config por .env ---
+python-dotenv==1.1.1
+
+# --- MongoDB (async) ---
+motor==3.7.1
+pymongo==4.13.2            # explícito para fijar versión
+dnspython==2.7.0           # resolución DNS de Mongo
+
+# --- MQTT (async) ---
+asyncio-mqtt==0.16.2       # si migras luego: reemplazar por aiomqtt y ajustar código
+paho-mqtt==1.6.1           # backend MQTT usado por asyncio-mqtt
+
+# --- Servidor ASGI ---
+uvicorn==0.35.0            # servidor
+httptools==0.6.4           # parser HTTP rápido (opcional pero ya lo tienes)
+websockets==15.0.1         # soporte websockets (opcional, lo usa uvicorn)
+watchfiles==1.1.0          # recarga en desarrollo (--reload)
+
+# --- Zona horaria (tablas) ---
+tzdata==2025.2
